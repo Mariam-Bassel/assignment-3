@@ -1,0 +1,16 @@
+npx prettier --write src
+npm run lint
+git init
+git add package.json package-lock.json vite.config.js eslint.config.js .prettierrc .gitignore index.html
+git commit -m "Set up project"
+git add src/context src/services src/utils
+git commit -m "Add state and storage"
+git add src/mocks public
+git commit -m "Add mock server"
+git add src
+git commit -m "Add UI components"
+git add README.md docs
+git commit -m "Add docs"
+git branch -M main
+git remote add origin YOUR_REPO_URL
+git push -u origin main
