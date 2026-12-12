@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #eef3f6;
+  --panel: #dde8ed;
+  --card: #ffffff;
+  --ink: #14303d;
+  --line: #b5c9d3;
+  --accent: #0b6e75;
+  --on-accent: #ffffff;
+}
+.dark {
+  --bg: #0f1f27;
+  --panel: #17303b;
+  --card: #21414f;
+  --ink: #eef6f8;
+  --line: #426373;
+  --accent: #7fd6d0;
+  --on-accent: #0f1f27;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+main { max-width: 1200px; margin: auto; }
+
+header {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+}
+h1 { font-size: 1.9rem; }
+
+button, input, select {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--card);
+  color: var(--ink);
+}
+button { cursor: pointer; font-weight: 600; }
+button:hover { border-color: var(--accent); }
+:focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+
+section {
+  background: var(--panel);
+  border: 0 !important;
+  border-radius: 1rem !important;
+  padding: 0.75rem !important;
+}
+section.bg-sky-100 { outline: 3px dashed var(--accent); }
+section input { width: 100%; margin-bottom: 0.25rem; }
+
+li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--accent);
+  border-radius: 0.75rem !important;
+  padding: 0.75rem !important;
+}
+li:not([draggable]) {
+  background: transparent;
+  border: 2px dashed var(--line);
+  text-align: center;
+}
+h3 { font-size: 1.1rem; }
+li select { display: block; width: 100%; margin-top: 0.5rem; }
+
+dialog {
+  margin: auto;
+  width: 22rem;
+  border: 0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background: var(--card);
+  color: var(--ink);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
